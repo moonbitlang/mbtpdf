@@ -4,13 +4,13 @@ import {
   "bobzhang/mbtpdf/io/pdfreadfs",
   "bobzhang/mbtpdf/io/pdfwritefs",
   "moonbitlang/core/env",
-  "moonbitlang/async",
 }
 
 import {
+  "moonbitlang/core/async",
   "bobzhang/mbtpdf/core/pdfe",
   "bobzhang/mbtpdf/core/pdfutil",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 } for "wbtest"
 
 pkgtype(kind: "executable")

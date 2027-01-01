@@ -3,7 +3,7 @@ package "bobzhang/mbtpdf/io/pdfiofs"
 
 import {
   "bobzhang/mbtpdf/core/pdfio",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 }
 
 // Values

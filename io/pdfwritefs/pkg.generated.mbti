@@ -4,7 +4,7 @@ package "bobzhang/mbtpdf/io/pdfwritefs"
 import {
   "bobzhang/mbtpdf/core/pdf",
   "bobzhang/mbtpdf/io/pdfwrite",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 }
 
 // Values

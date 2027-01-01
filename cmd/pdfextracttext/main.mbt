@@ -21,7 +21,7 @@ pub async fn run(args : Array[String], quiet~ : Bool = false) -> Unit {
     let text = @pdftext.PdfText::new(pdf).extract_text()
     match out_file {
       Some(path) =>
-        @fs.write_file(
+        @fs.write_text(
           path,
           text,
           create_mode=CreateOrTruncate,

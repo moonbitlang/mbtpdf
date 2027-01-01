@@ -1,8 +1,9 @@
 ///|
 /// Placeholder for optional content group usage dictionaries.
+#derive(Debug)
 pub(all) enum OcgUsage {
   Placeholder
-} derive(Debug)
+}
 
 ///|
 pub struct PdfOcg {
@@ -16,42 +17,48 @@ pub fn PdfOcg::new(pdf : @pdf.Pdf) -> PdfOcg {
 
 ///|
 /// Optional content group.
+#derive(Debug)
 pub(all) struct Ocg {
   ocg_name : String
   ocg_intent : Array[String]
   ocg_usage : OcgUsage?
-} derive(Debug)
+}
 
 ///|
 /// Optional content group visibility state.
+#derive(Debug)
 pub(all) enum OcgState {
   On
   Off
   Unchanged
-} derive(Debug)
+}
 
 ///|
 /// Optional content group list mode.
+#derive(Debug)
 pub(all) enum OcgListMode {
   AllPages
   VisiblePages
-} derive(Debug)
+}
 
 ///|
 /// Placeholder for optional content group application dictionaries.
+#derive(Debug)
 pub(all) enum OcgAppDict {
   AppDict
-} derive(Debug)
+}
 
 ///|
 /// Placeholder for optional content order tree.
+#derive(Debug)
 pub(all) enum OcgOrderTree {
   Leaf
   Branch(Int32, OcgOrderTree, OcgOrderTree)
-} derive(Debug)
+}
 
 ///|
 /// Optional content group configuration.
+#derive(Debug)
 pub(all) struct OcgConfig {
   ocgconfig_name : String?
   ocgconfig_creator : String?
@@ -64,15 +71,16 @@ pub(all) struct OcgConfig {
   ocgconfig_listmode : OcgListMode
   ocgconfig_rbgroups : Array[Array[Int32]]
   ocgconfig_locked : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 /// Optional content properties.
+#derive(Debug)
 pub(all) struct OcgProperties {
   ocgs : Array[(Int32, Ocg)]
   ocg_default_config : OcgConfig
   ocg_configs : Array[OcgConfig]
-} derive(Debug)
+}
 
 ///|
 fn read_ocgappdict(pdf : @pdf.Pdf, appdict : @pdf.PdfObject) -> OcgAppDict {
@@ -266,7 +274,8 @@ fn print_ocg(pair : (Int32, Ocg)) -> Unit {
   let sb = StringBuilder()
   sb.write_string("Intent(s)")
   for intent in ocg.ocg_intent {
-    sb..write_char(' ')..write_string(intent)
+    sb.write_char(' ')
+    sb.write_string(intent)
   }
   sb.write_char('\n')
   @pdfutil.PdfUtil::new().flprint(sb.to_string())

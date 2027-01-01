@@ -17,6 +17,6 @@ import {
   "bobzhang/mbtpdf/text/pdftext",
   "bobzhang/mbtpdf/io/pdfwrite",
   "bobzhang/mbtpdf/io/pdfwritefs",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
 } for "test"

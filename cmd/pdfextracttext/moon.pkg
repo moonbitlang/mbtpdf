@@ -3,11 +3,11 @@ import {
   "bobzhang/mbtpdf/io/pdfreadfs",
   "bobzhang/mbtpdf/text/pdftext",
   "moonbitlang/core/env",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 }
 
 import {
+  "moonbitlang/core/async",
   "bobzhang/mbtpdf/core/pdfe",
   "bobzhang/mbtpdf/core/pdfutil",
   "bobzhang/mbtpdf/document/pdfpage",
