@@ -2,10 +2,11 @@
 /// Parse /ToUnicode CMaps.
 
 ///|
+#derive(Debug)
 pub struct CMap {
   map : Array[(String, String)]
   wmode : Int32?
-} derive(Debug)
+}
 
 ///|
 priv enum Section {
@@ -147,7 +148,7 @@ fn read_hex_bytes(
   let bytes = []
   for j = 0; j < hex_chars.length(); j = j + 2 {
     let hex_str = String::from_array(hex_chars[j:j + 2].to_owned())
-    let value = @string.parse_int(hex_str, base=16)
+    let value = @string.parse_int(hex_str, radix=16)
     bytes.push(value)
   }
   (bytes, i + 1)
@@ -375,7 +376,7 @@ fn extract_specifics(data : Array[Byte]) -> Int32? {
       }
       if digits.length() > 0 {
         let parsed : Result[Int32, Error] = try
-          @string.parse_int(String::from_array(digits), base=10) |> Ok
+          @string.parse_int(String::from_array(digits), radix=10) |> Ok
         catch {
           e => Err(e)
         }

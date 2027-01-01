@@ -15,6 +15,7 @@ pub fn PdfAnnot::new(pdf : @pdf.Pdf) -> PdfAnnot {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum Style {
   NoStyle
   Solid
@@ -22,16 +23,17 @@ pub(all) enum Style {
   Beveled
   Inset
   UnderlineStyle
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct Border {
   width : Double
   vradius : Double
   hradius : Double
   style : Style
   dasharray : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 pub(all) enum Subtype {

@@ -5,10 +5,11 @@
 /// A byte buffer and a seek target, which may lie before the start or past
 /// the end (file offsets such as /Prev, /XRefStm or object-stream /First come
 /// from untrusted input).
+#derive(Debug)
 priv struct SeekCase {
   data : Array[Byte]
   pos : Int32
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for SeekCase with fn arbitrary(size, rs) {
@@ -19,9 +20,9 @@ impl @quickcheck.Arbitrary for SeekCase with fn arbitrary(size, rs) {
     rs.next_uint(limit=256).reinterpret_as_int().to_byte()
   })
   let pos = @quickcheck.frequency([
-    (3, @quickcheck.int_range(0, n + 1)),
-    (1, @quickcheck.int_range(-16, 0)),
-    (1, @quickcheck.int_range(n, n + 16)),
+    (3, @quickcheck.int_range(0, n + 1, inclusive=false)),
+    (1, @quickcheck.int_range(-16, 0, inclusive=false)),
+    (1, @quickcheck.int_range(n, n + 16, inclusive=false)),
     (1, @quickcheck.elements([-2147483648, -1000000000, 2147483647])),
   ]).run(size, rs)
   { data, pos, }

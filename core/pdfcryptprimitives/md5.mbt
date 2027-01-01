@@ -46,7 +46,7 @@ fn add_u32(a : UInt32, b : UInt32) -> UInt32 {
 ///|
 fn md5_pad(data : Array[Byte]) -> Array[Byte] {
   let len = @pdfio.bytes_size(data)
-  let bit_len = UInt64::mul(UInt64::extend_uint(len.reinterpret_as_uint()), 8)
+  let bit_len = UInt64::mul(len.reinterpret_as_uint().to_uint64(), 8)
   let pad_len = (56 - (len + 1) % 64 + 64) % 64
   let total = len + 1 + pad_len + 8
   let out = @pdfio.mkbytes(total)

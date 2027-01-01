@@ -1,5 +1,6 @@
 ///|
 /// Supported stream encodings.
+#derive(Debug)
 pub(all) enum Encoding {
   ASCIIHex
   ASCII85
@@ -8,7 +9,7 @@ pub(all) enum Encoding {
   Flate
   CCITT(Int32, Int32)
   CCITTG4(Int32, Int32)
-} derive(Debug)
+}
 
 ///|
 pub struct PdfCodec {
@@ -23,6 +24,7 @@ pub fn PdfCodec::new(flate_level~ : Int32 = 6) -> PdfCodec {
 
 ///|
 /// Predictors for decoded data.
+#derive(Debug)
 pub(all) enum Predictor {
   TIFF2
   PNGNone
@@ -31,7 +33,7 @@ pub(all) enum Predictor {
   PNGAverage
   PNGPaeth
   PNGOptimum
-} derive(Debug)
+}
 
 ///|
 /// There was bad data.

@@ -3,12 +3,13 @@ type PdfObject = @pdf.PdfObject
 
 ///|
 /// The type of the four rotations of pages.
+#derive(Debug)
 pub(all) enum Rotation {
   Rotate0
   Rotate90
   Rotate180
   Rotate270
-} derive(Debug)
+}
 
 ///|
 /// A type representing a PDF page.

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/graphics/pdfspace"
 
 import {
@@ -19,7 +19,7 @@ pub(all) enum ColourSpace {
   CalRGB((Double, Double, Double), (Double, Double, Double), Array[Double], Array[Double])
   Lab((Double, Double, Double), (Double, Double, Double), Array[Double])
   ICCBased(ICCBased)
-  Indexed(ColourSpace, Map[Int, Array[Int]])
+  Indexed(ColourSpace, Map[Int32, Array[Int32]])
   Pattern
   PatternWithBaseColourspace(ColourSpace)
   Separation(String, ColourSpace, @pdffun.PdfFunction)
@@ -31,7 +31,7 @@ pub fn ColourSpace::to_pdf_object(Self, @pdf.Pdf) -> @pdf.PdfObject
 pub fn ColourSpace::to_string(Self) -> String
 
 pub(all) struct ICCBased {
-  icc_n : Int
+  icc_n : Int32
   icc_alternate : ColourSpace
   icc_range : Array[Double]
   icc_metadata : @pdf.PdfObject?

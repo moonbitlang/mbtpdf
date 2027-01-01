@@ -97,7 +97,7 @@ fn change_operator(
               | b"/DeviceCMYK"
               | b"/G"
               | b"/RGB"
-              | b"/CMYK"
+              | b"/CMYK",
             ) {
             dict
           } else {

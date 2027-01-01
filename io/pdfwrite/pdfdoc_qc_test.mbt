@@ -49,20 +49,22 @@ fn gen_value(
 }
 
 ///|
+#derive(Debug)
 priv enum Mode {
   Plain
   XRefStream
   ObjStm
   Encrypt(@pdfcrypt.EncryptionMethod)
-} derive(Debug)
+}
 
 ///|
 /// A document: the fixed page tree of `base_pdf` (objects 1-4) plus extra
 /// objects 5.. (random values and streams), all reachable from the catalog.
+#derive(Debug)
 priv struct DocCase {
   extra : Array[@pdf.PdfObject]
   mode : Mode
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for DocCase with fn arbitrary(size, rs) {
@@ -345,10 +347,11 @@ test "prop: pdf_to_output does not modify the document it writes" {
 ///|
 /// A document written in an unencrypted layout, then read back lazily and
 /// written again in `target` mode.
+#derive(Debug)
 priv struct LazyCase {
   doc : DocCase
   source : Mode
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for LazyCase with fn arbitrary(size, rs) {
@@ -453,10 +456,11 @@ test "regression: writing with object streams or encryption keeps the input inta
 // rejected (raise) but must never abort the process or hang.
 
 ///|
+#derive(Debug)
 priv struct Corrupt {
   mode : Mode
   edits : Array[(Int32, Int32, String)] // (kind, position seed, fragment)
-} derive(Debug)
+}
 
 ///|
 let corrupt_fragments : Array[String] = [

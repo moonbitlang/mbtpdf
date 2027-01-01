@@ -1,10 +1,11 @@
 ///|
 /// Types of encryption.
+#derive(Debug)
 pub(all) enum Encryption {
   ARC4(Int32, Int32)
   AESV2
   AESV3(Bool)
-} derive(Debug)
+}
 
 ///|
 /// Return the PDF "revision" (`/R`) and key length (in bits) implied by the

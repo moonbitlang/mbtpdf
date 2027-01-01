@@ -77,7 +77,8 @@ fn gen_obj(size : Int32, rs : @quickcheck.RandomState) -> @pdf.PdfObject {
 }
 
 ///|
-priv struct Obj(@pdf.PdfObject) derive(Debug)
+#derive(Debug)
+priv struct Obj(@pdf.PdfObject)
 
 ///|
 impl @quickcheck.Arbitrary for Obj with fn arbitrary(size, rs) {
@@ -230,7 +231,8 @@ fn has_integral_real(o : @pdf.PdfObject) -> Bool {
 
 ///|
 /// A finite double.
-priv struct Num(Double) derive(Debug)
+#derive(Debug)
+priv struct Num(Double)
 
 ///|
 impl @quickcheck.Arbitrary for Num with fn arbitrary(_size, rs) {
@@ -320,7 +322,8 @@ test "prop: names round trip for arbitrary bytes" {
 
 ///|
 /// Hex string text (with whitespace) and the bytes it denotes.
-priv struct HexString(String, String) derive(Debug)
+#derive(Debug)
+priv struct HexString(String, String)
 
 ///|
 impl @quickcheck.Arbitrary for HexString with fn arbitrary(size, rs) {
@@ -443,7 +446,8 @@ test "prop: literal strings accept every escape form" {
 // object streams and inline dictionaries); it may raise but must not abort.
 
 ///|
-priv struct Garbage(String) derive(Debug)
+#derive(Debug)
+priv struct Garbage(String)
 
 ///|
 impl @quickcheck.Arbitrary for Garbage with fn arbitrary(size, rs) {

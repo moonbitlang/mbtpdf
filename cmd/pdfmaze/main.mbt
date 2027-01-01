@@ -198,12 +198,13 @@ fn Rng::next_int(self : Rng, n : Int32) -> Int32 {
 }
 
 ///|
+#derive(Eq)
 priv enum Dir {
   N
   E
   S
   W
-} derive(Eq)
+}
 
 ///|
 fn opposite(d : Dir) -> Dir {

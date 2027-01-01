@@ -32,14 +32,15 @@ let prims : @pdfcryptprimitives.PdfCryptPrimitives = @pdfcryptprimitives.PdfCryp
 
 ///|
 /// A message length in `0..=150`, biased towards block-padding boundaries.
-priv struct MsgLen(Int32) derive(Debug)
+#derive(Debug)
+priv struct MsgLen(Int32)
 
 ///|
 impl @quickcheck.Arbitrary for MsgLen with fn arbitrary(size, rs) {
   let boundary = @quickcheck.elements([
     0, 1, 55, 56, 57, 63, 64, 65, 111, 112, 113, 119, 120, 127, 128, 129, 150,
   ])
-  let any = @quickcheck.int_range(0, 151)
+  let any = @quickcheck.int_range(0, 151, inclusive=false)
   MsgLen(@quickcheck.frequency([(1, boundary), (2, any)]).run(size, rs))
 }
 
@@ -49,7 +50,8 @@ impl @quickcheck.Shrink for MsgLen
 ///|
 /// Arbitrary binary payload: mostly short, sometimes several AES blocks, with
 /// block-aligned lengths over-represented.
-priv struct Payload(Array[Byte]) derive(Debug)
+#derive(Debug)
+priv struct Payload(Array[Byte])
 
 ///|
 fn gen_bytes(len : Int32, rs : @quickcheck.RandomState) -> Array[Byte] {
@@ -59,9 +61,9 @@ fn gen_bytes(len : Int32, rs : @quickcheck.RandomState) -> Array[Byte] {
 ///|
 impl @quickcheck.Arbitrary for Payload with fn arbitrary(size, rs) {
   let len = @quickcheck.frequency([
-    (3, @quickcheck.int_range(0, 40)),
-    (1, @quickcheck.int_range(0, 6).map(k => k * 16)),
-    (1, @quickcheck.int_range(40, 200)),
+    (3, @quickcheck.int_range(0, 40, inclusive=false)),
+    (1, @quickcheck.int_range(0, 6, inclusive=false).map(k => k * 16)),
+    (1, @quickcheck.int_range(40, 200, inclusive=false)),
   ]).run(size, rs)
   Payload(gen_bytes(len, rs))
 }
@@ -74,11 +76,12 @@ impl @quickcheck.Shrink for Payload with fn shrink(self) {
 
 ///|
 /// An AES key: `nk` 32-bit words (4, 6 or 8) of random key bytes, plus an IV.
+#derive(Debug)
 priv struct AesKey {
   nk : Int32
   key : Array[Int32]
   iv : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for AesKey with fn arbitrary(size, rs) {
@@ -302,11 +305,12 @@ test "ARC4 known vectors" {
 
 ///|
 /// ARC4 key: 1..=32 bytes (PDF uses 5..=16).
-priv struct Arc4Key(Array[Int32]) derive(Debug)
+#derive(Debug)
+priv struct Arc4Key(Array[Int32])
 
 ///|
 impl @quickcheck.Arbitrary for Arc4Key with fn arbitrary(size, rs) {
-  let len = @quickcheck.int_range(1, 33).run(size, rs)
+  let len = @quickcheck.int_range(1, 33, inclusive=false).run(size, rs)
   Arc4Key(Array::makei(len, _ => rs.next_uint(limit=256).reinterpret_as_int()))
 }
 
@@ -343,13 +347,14 @@ test "prop: ARC4 keystream does not depend on the plaintext" {
 
 ///|
 /// Parameters for PDF Algorithm 1 (per-object key derivation).
+#derive(Debug)
 priv struct ObjKeyParams {
   aes : Bool
   obj : Int32
   gen : Int32
   key : Array[Int32]
   keylength : Int32
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for ObjKeyParams with fn arbitrary(size, rs) {
@@ -359,8 +364,8 @@ impl @quickcheck.Arbitrary for ObjKeyParams with fn arbitrary(size, rs) {
   })
   {
     aes: rs.next_uint(limit=2) == 1,
-    obj: @quickcheck.int_range(0, 0x1000000).run(size, rs),
-    gen: @quickcheck.int_range(0, 0x10000).run(size, rs),
+    obj: @quickcheck.int_range(0, 0x1000000, inclusive=false).run(size, rs),
+    gen: @quickcheck.int_range(0, 0x10000, inclusive=false).run(size, rs),
     key,
     keylength,
   }

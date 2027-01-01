@@ -3,7 +3,7 @@
 pub fn Pdf::getnum(self : Pdf, obj : PdfObject) -> Double raise {
   match obj {
     Real(a) => a
-    Integer(a) => Double::from_int(a)
+    Integer(a) => a.to_double()
     Indirect(i) => self.getnum(self.lookup_obj(i))
     _ => raise PdfError::Msg("getnum: not a number")
   }

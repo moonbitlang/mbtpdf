@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/codec/pdfflate"
 
 // Values
@@ -12,9 +12,9 @@ pub suberror FlateError {
 pub struct PdfFlate {
   unit : Unit
 }
-pub fn PdfFlate::compress(Self, level? : Int, header? : Bool, (Array[Byte]) -> Int, (Array[Byte], Int) -> Unit) -> Unit
+pub fn PdfFlate::compress(Self, level? : Int32, header? : Bool, (Array[Byte]) -> Int32, (Array[Byte], Int32) -> Unit) -> Unit
 pub fn PdfFlate::new() -> Self
-pub fn PdfFlate::uncompress(Self, header? : Bool, (Array[Byte]) -> Int, (Array[Byte], Int) -> Unit) -> Unit raise FlateError
+pub fn PdfFlate::uncompress(Self, header? : Bool, (Array[Byte]) -> Int32, (Array[Byte], Int32) -> Unit) -> Unit raise FlateError
 
 // Type aliases
 

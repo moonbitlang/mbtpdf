@@ -442,19 +442,21 @@ pub struct Bitstream {
 
 ///|
 /// Position token for Bitstream; details will evolve during implementation.
+#derive(Debug)
 pub struct BitstreamPosition {
   pos : Int32
   curr_byte : Int32
   bit : Int32
   bits_read : Int32
-} derive(Debug)
+}
 
 ///|
 /// Most-significant-bit-first write bitstream (placeholder).
+#derive(Debug)
 pub struct BitstreamWrite {
   bytes : Array[Byte]
   mut bit : Int32
-} derive(Debug)
+}
 
 ///|
 /// Build a bitstream from an input.

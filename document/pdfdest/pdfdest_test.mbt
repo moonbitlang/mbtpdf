@@ -106,7 +106,7 @@ test "destination to_pdf_object" {
   let obj = dest.to_pdf_object()
   match (obj : @pdf.PdfObject) {
     PdfArray(
-      [Integer(3), Name(name), Real(10.0), Real(20.0), Real(30.0), Real(40.0)]
+      [Integer(3), Name(name), Real(10.0), Real(20.0), Real(30.0), Real(40.0)],
     ) if name is PdfName(b"/FitR") => ()
     _ => fail("unexpected pdfobject for destination")
   }

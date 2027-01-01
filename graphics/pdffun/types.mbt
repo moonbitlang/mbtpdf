@@ -1,5 +1,6 @@
 ///|
 /// PostScript calculator operators.
+#derive(Debug)
 pub(all) enum Calculator {
   If(Array[Calculator])
   IfElse(Array[Calculator], Array[Calculator])
@@ -44,10 +45,11 @@ pub(all) enum Calculator {
   Dup
   Index
   Roll
-} derive(Debug)
+}
 
 ///|
 /// Sampled functions.
+#derive(Debug)
 pub(all) struct Sampled {
   size : Array[Int32]
   order : Int32
@@ -55,40 +57,44 @@ pub(all) struct Sampled {
   decode : Array[Double]
   bps : Int32
   samples : Array[Int32]
-} derive(Debug)
+}
 
 ///|
 /// Interpolation functions.
+#derive(Debug)
 pub(all) struct Interpolation {
   c0 : Array[Double]
   c1 : Array[Double]
   n : Double
-} derive(Debug)
+}
 
 ///|
 /// Stitching functions.
+#derive(Debug)
 pub(all) struct Stitching {
   functions : Array[PdfFunction]
   bounds : Array[Double]
   stitch_encode : Array[Double]
-} derive(Debug)
+}
 
 ///|
 /// Function kinds.
+#derive(Debug)
 pub(all) enum PdfFunctionKind {
   Interpolation(Interpolation)
   Stitching(Stitching)
   Sampled(Sampled)
   Calculator(Array[Calculator])
-} derive(Debug)
+}
 
 ///|
 /// Main function type.
+#derive(Debug)
 pub(all) struct PdfFunction {
   func : PdfFunctionKind
   domain : Array[Double]
   range : Array[Double]?
-} derive(Debug)
+}
 
 ///|
 /// Bad inputs have been given to a function.

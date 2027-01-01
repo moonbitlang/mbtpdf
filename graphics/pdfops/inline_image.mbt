@@ -151,7 +151,7 @@ fn lex_inline_image(
             | b"/DeviceCMYK"
             | b"/G"
             | b"/RGB"
-            | b"/CMYK"
+            | b"/CMYK",
           ) {
           PdfObject::Name(name)
         } else {

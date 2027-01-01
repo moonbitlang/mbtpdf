@@ -1,5 +1,6 @@
 ///|
 /// Encryption methods.
+#derive(Debug)
 pub(all) enum EncryptionMethod {
   PDF40bit
   PDF128bit
@@ -7,7 +8,7 @@ pub(all) enum EncryptionMethod {
   AES256bit(Bool)
   AES256bitISO(Bool)
   AlreadyEncrypted
-} derive(Debug)
+}
 
 // Explicit method promotion for derived/implemented traits.
 // (Previously implicit; see warning [0079] implicit_impl_as_method.)

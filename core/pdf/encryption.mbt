@@ -20,6 +20,7 @@ pub(all) struct SavedEncryption {
 
 ///|
 /// Deferred crypt settings for stream materialization.
+#derive(Debug)
 pub(all) struct DeferredEncryption {
   crypt_type : @pdfcryptprimitives.Encryption
   file_encryption_key : String?
@@ -28,14 +29,15 @@ pub(all) struct DeferredEncryption {
   key : Array[Int32]
   keylength : Int32
   r : Int32
-} derive(Debug)
+}
 
 ///|
 /// Indicates whether a stream needs decryption when materialized.
+#derive(Debug)
 pub(all) enum ToGetCrypt {
   NoChange
   ToDecrypt(DeferredEncryption)
-} derive(Debug)
+}
 
 // Explicit method promotion for derived/implemented traits.
 // (Previously implicit; see warning [0079] implicit_impl_as_method.)

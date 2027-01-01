@@ -33,7 +33,7 @@ fn split_whitespace(line : String) -> Array[String] {
 
 ///|
 fn parse_int(token : String) -> Int32 raise {
-  @string.parse_int(token, base=10)
+  @string.parse_int(token, radix=10)
 }
 
 ///|

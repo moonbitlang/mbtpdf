@@ -1,21 +1,24 @@
 ///|
 /// A single transformation operation.
+#derive(Debug)
 pub(all) enum TransformOp {
   Scale((Double, Double), Double, Double)
   Rotate((Double, Double), Double)
   Translate(Double, Double)
   ShearX((Double, Double), Double)
   ShearY((Double, Double), Double)
-} derive(Debug)
+}
 
 ///|
 /// A list of transformations, stored with the most recent op at the head.
+#derive(Debug)
 pub struct Transform {
   ops : Array[TransformOp]
-} derive(Debug)
+}
 
 ///|
 /// A transformation matrix (a c e / b d f / 0 0 1).
+#derive(Debug)
 pub struct TransformMatrix {
   a : Double
   b : Double
@@ -23,7 +26,7 @@ pub struct TransformMatrix {
   d : Double
   e : Double
   f : Double
-} derive(Debug)
+}
 
 ///|
 pub fn Transform::Transform(ops : Array[TransformOp]) -> Transform {

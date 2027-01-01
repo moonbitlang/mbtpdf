@@ -69,7 +69,7 @@ fn be_u64(bytes : Array[Byte], offset : Int32) -> UInt64 {
   let mut i = 0
   while i < 8 {
     let v = @pdfio.bget(bytes, offset + i).reinterpret_as_uint()
-    out = UInt64::lor(out << 8, UInt64::extend_uint(v))
+    out = UInt64::lor(out << 8, v.to_uint64())
     i = i + 1
   }
   out
@@ -78,7 +78,7 @@ fn be_u64(bytes : Array[Byte], offset : Int32) -> UInt64 {
 ///|
 fn sha256_pad(data : Array[Byte]) -> Array[Byte] {
   let len = @pdfio.bytes_size(data)
-  let bit_len = UInt64::mul(UInt64::extend_uint(len.reinterpret_as_uint()), 8)
+  let bit_len = UInt64::mul(len.reinterpret_as_uint().to_uint64(), 8)
   let pad_len = (56 - (len + 1) % 64 + 64) % 64
   let total = len + 1 + pad_len + 8
   let out = @pdfio.mkbytes(total)
@@ -101,7 +101,7 @@ fn sha256_pad(data : Array[Byte]) -> Array[Byte] {
 ///|
 fn sha512_pad(data : Array[Byte]) -> Array[Byte] {
   let len = @pdfio.bytes_size(data)
-  let bit_len = UInt64::mul(UInt64::extend_uint(len.reinterpret_as_uint()), 8)
+  let bit_len = UInt64::mul(len.reinterpret_as_uint().to_uint64(), 8)
   let pad_len = (112 - (len + 1) % 128 + 128) % 128
   let total = len + 1 + pad_len + 16
   let out = @pdfio.mkbytes(total)

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfmarks"
 
 import {
@@ -13,12 +13,12 @@ import {
 
 // Types and methods
 pub(all) struct Bookmark {
-  level : Int
+  level : Int32
   text : String
   target : @pdfdest.Destination
   isopen : Bool
   colour : (Double, Double, Double)
-  flags : Int
+  flags : Int32
 }
 pub fn Bookmark::to_string(Self) -> String
 pub fn Bookmark::transform(Self, @pdf.Pdf, @pdftransform.TransformMatrix) -> Self raise

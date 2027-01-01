@@ -8,7 +8,7 @@ pub(all) enum ObjectData {
     Map[Int32, Array[Int32]],
     Int32,
     Int32,
-    (Int32, Array[Int32]) -> Array[(Int32, (Ref[ObjectData], Int32))]
+    (Int32, Array[Int32]) -> Array[(Int32, (Ref[ObjectData], Int32))],
   )
 }
 

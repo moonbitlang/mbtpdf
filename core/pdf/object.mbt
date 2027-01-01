@@ -5,6 +5,7 @@
 /// - `PdfObject::PdfString` is treated as a byte string by the parser/serializer.
 /// - `PdfObject::Dictionary` keys are also stored as "bytes-in-String" so we can
 ///   round-trip weird/malformed PDFs without losing information.
+#derive(Debug)
 pub(all) enum PdfObject {
   /// PDF `null`.
   Null
@@ -41,7 +42,7 @@ pub(all) enum PdfObject {
   Stream(Ref[(PdfObject, Stream)])
   /// PDF indirect reference (`n 0 R`) to an object number.
   Indirect(Int32)
-} derive(Debug)
+}
 
 ///|
 /// Convert primitive numeric types into PDF numeric objects.

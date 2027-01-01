@@ -284,7 +284,7 @@ pub fn ColourSpace::read(
       DeviceN(out_names, alt_space, tint_transform, empty_dict)
     }
     PdfArray(
-      [Name(PdfName(b"/DeviceN")), PdfArray(names), alternate, tint, attributes]
+      [Name(PdfName(b"/DeviceN")), PdfArray(names), alternate, tint, attributes],
     ) => {
       let out_names = Array(capacity=names.length())
       for name in names {

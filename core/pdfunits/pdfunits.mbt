@@ -1,11 +1,12 @@
 ///|
 /// Units for paper sizes and conversions.
+#derive(Debug)
 pub(all) enum LengthUnit {
   PdfPoint
   Inch
   Centimetre
   Millimetre
-} derive(Debug)
+}
 
 ///|
 /// Convert a measurement to points.

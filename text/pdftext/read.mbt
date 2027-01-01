@@ -200,7 +200,7 @@ pub fn PdfText::read_metrics(
       let lastchar = read_char("/LastChar", "No /LastChar", "Bad /Lastchar")
       let missingwidth = match
         self.pdf.lookup_direct("/MissingWidth", descriptor) {
-        Some(Integer(w)) => Double::from_int(w)
+        Some(Integer(w)) => w.to_double()
         Some(Real(w)) => w
         _ => 0.0
       }
@@ -214,7 +214,7 @@ pub fn PdfText::read_metrics(
       let before = repeat_double(missingwidth, firstchar)
       let given = elts.map(elt => {
         match self.pdf.direct(elt) {
-          Integer(i) => Double::from_int(i)
+          Integer(i) => i.to_double()
           Real(f) => f
           _ => raise @pdf.PdfError::Msg("Bad /Width entry")
         }
@@ -514,7 +514,7 @@ pub fn PdfTextUtil::read_cid_widths(
             PdfArray(ws) => {
               for j, wobj in ws {
                 let w = match wobj {
-                  Integer(n) => Double::from_int(n)
+                  Integer(n) => n.to_double()
                   Real(r) => r
                   _ => raise @pdf.PdfError::Msg("Bad /W array")
                 }
@@ -527,7 +527,7 @@ pub fn PdfTextUtil::read_cid_widths(
                 raise @pdf.PdfError::Msg("Bad /W array")
               }
               let w = match elts[i + 2] {
-                Integer(n) => Double::from_int(n)
+                Integer(n) => n.to_double()
                 Real(r) => r
                 _ => raise @pdf.PdfError::Msg("Bad /W array")
               }

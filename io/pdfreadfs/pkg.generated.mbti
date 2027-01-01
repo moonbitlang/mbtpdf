@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/io/pdfreadfs"
 
 import {
@@ -17,9 +17,9 @@ pub struct PdfReadFs {
 }
 pub fn PdfReadFs::new() -> Self
 pub fn PdfReadFs::of_reader(@pdfread.PdfRead) -> Self
-pub async fn PdfReadFs::pdf_of_channel(Self, revision? : Int, source? : String, String?, String?, @fs.File) -> @pdf.Pdf
-pub async fn PdfReadFs::pdf_of_channel_lazy(Self, revision? : Int, source? : String, String?, String?, @fs.File) -> @pdf.Pdf
-pub async fn PdfReadFs::pdf_of_file(Self, revision? : Int, String?, String?, String) -> @pdf.Pdf
+pub async fn PdfReadFs::pdf_of_channel(Self, revision? : Int32, source? : String, String?, String?, @fs.File) -> @pdf.Pdf
+pub async fn PdfReadFs::pdf_of_channel_lazy(Self, revision? : Int32, source? : String, String?, String?, @fs.File) -> @pdf.Pdf
+pub async fn PdfReadFs::pdf_of_file(Self, revision? : Int32, String?, String?, String) -> @pdf.Pdf
 
 // Type aliases
 

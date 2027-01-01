@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/font/pdfafm"
 
 import {
@@ -14,7 +14,7 @@ pub struct PdfAfm {
   unit : Unit
 }
 pub fn PdfAfm::new() -> Self
-pub fn PdfAfm::read(Self, @pdfio.Input) -> (Array[(String, String)], Array[(Int, Int)], Array[(Int, Int, Int)], Array[(String, Int)]) raise
+pub fn PdfAfm::read(Self, @pdfio.Input) -> (Array[(String, String)], Array[(Int32, Int32)], Array[(Int32, Int32, Int32)], Array[(String, Int32)]) raise
 
 // Type aliases
 

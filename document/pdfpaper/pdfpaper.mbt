@@ -1,5 +1,6 @@
 ///|
 /// Paper sizes for PDF page boxes.
+#derive(Debug)
 pub struct Paper {
   unit : @pdfunits.LengthUnit
   width : Double
@@ -10,7 +11,7 @@ pub struct Paper {
   //   width~ : Double,
   //   height~ : Double,
   // ) -> Paper
-} derive(Debug)
+}
 
 ///|
 /// Make a paper size from unit, width, and height.

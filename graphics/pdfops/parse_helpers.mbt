@@ -22,7 +22,7 @@ fn split_lexemes(
 fn lexeme_real(lexeme : Lexeme) -> Double? {
   match lexeme {
     Obj(LexReal(value)) => Some(value)
-    Obj(LexInt(value)) => Some(Double::from_int(value))
+    Obj(LexInt(value)) => Some(value.to_double())
     _ => None
   }
 }
@@ -138,7 +138,7 @@ fn parse_tj_op(section : Array[Lexeme]) -> Op raise {
       for idx in (left_index + 1)..<(section.length() - 2) {
         match section[idx] {
           Obj(LexReal(value)) => elements.push(Real(value))
-          Obj(LexInt(value)) => elements.push(Real(Double::from_int(value)))
+          Obj(LexInt(value)) => elements.push(Real(value.to_double()))
           Obj(LexString(text)) => elements.push(PdfString(text))
           _ => @pdfe.warn("Warning: malformed TJ element; skipping")
         }

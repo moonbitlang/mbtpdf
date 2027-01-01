@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/crypto/pdfcrypt"
 
 import {
@@ -12,6 +12,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) enum EncryptionMethod {
   PDF40bit
   PDF128bit
@@ -19,26 +20,27 @@ pub(all) enum EncryptionMethod {
   AES256bit(Bool)
   AES256bitISO(Bool)
   AlreadyEncrypted
-} derive(@debug.Debug)
+}
 pub fn EncryptionMethod::to_repr(Self) -> @debug.Repr
 
 pub struct PdfCrypt {
   unit : Unit
 }
-pub fn PdfCrypt::banlist_of_p(Self, Int) -> Array[Permission]
+pub fn PdfCrypt::banlist_of_p(Self, Int32) -> Array[Permission]
 pub fn PdfCrypt::decrypt_pdf(Self, String, @pdf.Pdf, keyfromowner? : String) -> (@pdf.Pdf?, Array[Permission]) raise
 pub fn PdfCrypt::decrypt_pdf_owner(Self, String, @pdf.Pdf) -> @pdf.Pdf? raise
-pub fn PdfCrypt::decrypt_single_stream(Self, String?, String?, @pdf.Pdf, Int, Int, @pdf.PdfObject) -> @pdf.PdfObject raise
+pub fn PdfCrypt::decrypt_single_stream(Self, String?, String?, @pdf.Pdf, Int32, Int32, @pdf.PdfObject) -> @pdf.PdfObject raise
 pub fn PdfCrypt::encrypt_pdf_128bit(Self, String, String, Array[Permission], @pdf.Pdf) -> @pdf.Pdf raise
 pub fn PdfCrypt::encrypt_pdf_40bit(Self, String, String, Array[Permission], @pdf.Pdf) -> @pdf.Pdf raise
 pub fn PdfCrypt::encrypt_pdf_AES(Self, Bool, String, String, Array[Permission], @pdf.Pdf) -> @pdf.Pdf raise
 pub fn PdfCrypt::encrypt_pdf_AES256(Self, Bool, String, String, Array[Permission], @pdf.Pdf) -> @pdf.Pdf raise
 pub fn PdfCrypt::encrypt_pdf_AES256ISO(Self, Bool, String, String, Array[Permission], @pdf.Pdf) -> @pdf.Pdf raise
-pub fn PdfCrypt::get_encryption_values(Self, @pdf.Pdf) -> (@pdfcryptprimitives.Encryption, String, String, Int, String, String?, String?) raise
+pub fn PdfCrypt::get_encryption_values(Self, @pdf.Pdf) -> (@pdfcryptprimitives.Encryption, String, String, Int32, String, String?, String?) raise
 pub fn PdfCrypt::is_encrypted(Self, @pdf.Pdf) -> Bool
 pub fn PdfCrypt::new() -> Self
 pub fn PdfCrypt::recrypt_pdf(Self, @pdf.Pdf, String, renumber? : Bool) -> @pdf.Pdf raise
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Permission {
   NoEdit
   NoPrint
@@ -48,7 +50,7 @@ pub(all) enum Permission {
   NoExtract
   NoAssemble
   NoHqPrint
-} derive(Eq, @debug.Debug)
+}
 pub fn Permission::equal(Self, Self) -> Bool
 pub fn Permission::not_equal(Self, Self) -> Bool
 pub fn Permission::to_repr(Self) -> @debug.Repr
