@@ -1,7 +1,7 @@
 ///|
 async test "channel io helpers roundtrip" {
   let input_path = "pdfio_async_input.txt"
-  @fs.write_file(
+  @fs.write_text(
     input_path,
     "hello",
     create_mode=CreateOrTruncate,

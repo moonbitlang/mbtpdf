@@ -241,7 +241,7 @@ fn perms_of_p(
   let prims = @pdfcryptprimitives.PdfCryptPrimitives::new()
   let extendedp = UInt64::lor(
     0xffff_ffff_0000_0000,
-    UInt64::extend_uint(p.reinterpret_as_uint()),
+    p.reinterpret_as_uint().to_uint64(),
   )
   let b = Array::make(16, 0)
   for n in 0..<8 {

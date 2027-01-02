@@ -1,9 +1,8 @@
 import {
   "bobzhang/mbtpdf/core/pdfio",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/io",
+  "moonbitlang/core/async/fs",
 }
 
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"

@@ -13,7 +13,8 @@ fn random_byte(rs : @quickcheck.RandomState) -> Byte {
 /// Stream payloads mixing uniformly random bytes, long runs (RunLength),
 /// repetitive text (LZW dictionary growth) and a few large inputs that force
 /// LZW code-width changes and table resets.
-priv struct Data(Array[Byte]) derive(Debug)
+#derive(Debug)
+priv struct Data(Array[Byte])
 
 ///|
 fn gen_data(size : Int32, rs : @quickcheck.RandomState) -> Array[Byte] {
@@ -82,7 +83,8 @@ impl @quickcheck.Shrink for Data with fn shrink(self) {
 }
 
 ///|
-priv struct Enc(@pdfcodec.Encoding) derive(Debug)
+#derive(Debug)
+priv struct Enc(@pdfcodec.Encoding)
 
 ///|
 let round_trip_encodings : Array[@pdfcodec.Encoding] = [
@@ -239,12 +241,13 @@ test "prop: decode_pdfstream undoes a chain of encodings" {
 }
 
 ///|
+#derive(Debug)
 priv struct PredCase {
   lzw : Bool
   pred : @pdfcodec.Predictor
   columns : Int32
   data : Array[Byte]
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for PredCase with fn arbitrary(size, rs) {
@@ -257,8 +260,8 @@ impl @quickcheck.Arbitrary for PredCase with fn arbitrary(size, rs) {
     PNGPaeth,
     PNGOptimum,
   ]).run(size, rs)
-  let columns = @quickcheck.int_range(1, 17).run(size, rs)
-  let rows = @quickcheck.int_range(0, 12).run(size, rs)
+  let columns = @quickcheck.int_range(1, 17, inclusive=false).run(size, rs)
+  let rows = @quickcheck.int_range(0, 12, inclusive=false).run(size, rs)
   let smooth = rs.next_uint(limit=2) == 0
   let mut acc = 0
   let data = Array::makei(rows * columns, _ => {
@@ -315,11 +318,12 @@ fn decode_named(name : String, data : Array[Byte]) -> Array[Byte]? {
 ///|
 /// Hex text: hex digits in either case, arbitrary PDF whitespace between them,
 /// optionally terminated by `>`.
+#derive(Debug)
 priv struct HexText {
   nibbles : Array[Int32]
   text : Array[Byte]
   terminated : Bool
-} derive(Debug)
+}
 
 ///|
 impl @quickcheck.Arbitrary for HexText with fn arbitrary(size, rs) {
@@ -484,19 +488,22 @@ fn BitWriter::align(self : BitWriter) -> Unit {
 }
 
 ///|
+#derive(Debug)
 priv enum DeflateOp {
   Lit(Byte)
   Copy(Int32, Int32) // (length 3..=258, distance 1..=32768)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 priv enum DeflateBlock {
   Stored(Array[Byte])
   Fixed(Array[DeflateOp])
-} derive(Debug)
+}
 
 ///|
-priv struct DeflateCase(Array[DeflateBlock]) derive(Debug)
+#derive(Debug)
+priv struct DeflateCase(Array[DeflateBlock])
 
 ///|
 fn gen_ops(
@@ -725,11 +732,12 @@ test "FlateDecode handles a long fixed-Huffman literal run without deep recursio
 // PDF file. They may reject it (None) but must never abort.
 
 ///|
+#derive(Debug)
 priv struct DecodeCase {
   filter : String
   parms : @pdf.PdfObject?
   data : Array[Byte]
-} derive(Debug)
+}
 
 ///|
 let filter_names : Array[String] = [
@@ -744,7 +752,7 @@ fn gen_parms(filter : String, rs : @quickcheck.RandomState) -> @pdf.PdfObject? {
   let small = () => {
     @pdf.PdfObject::Integer(
       @quickcheck.frequency([
-        (4, @quickcheck.int_range(1, 65)),
+        (4, @quickcheck.int_range(1, 65, inclusive=false)),
         (2, @quickcheck.elements([-3, -1, 0])),
         (
           1,

@@ -3,10 +3,11 @@ type PdfObject = @pdf.PdfObject
 
 ///|
 /// Target pages for destinations.
+#derive(Debug)
 pub(all) enum TargetPage {
   PageObject(Int32)
   OtherDocPageNumber(Int32)
-} derive(Debug)
+}
 
 ///|
 /// Destinations (and actions).

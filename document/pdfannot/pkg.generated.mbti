@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfannot"
 
 import {
@@ -19,19 +19,20 @@ pub(all) struct Annotation {
   subject : String?
   rectangle : (Double, Double, Double, Double)
   border : Border
-  colour : (Int, Int, Int)?
+  colour : (Int32, Int32, Int32)?
   annotrest : @pdf.PdfObject
 }
-pub fn Annotation::new(Subtype, content? : String, border? : Border, rectangle? : (Double, Double, Double, Double), colour? : (Int, Int, Int), subject? : String) -> Self
+pub fn Annotation::new(Subtype, content? : String, border? : Border, rectangle? : (Double, Double, Double, Double), colour? : (Int32, Int32, Int32), subject? : String) -> Self
 
+#derive(@debug.Debug)
 pub(all) struct Border {
   width : Double
   vradius : Double
   hradius : Double
   style : Style
-  dasharray : Array[Int]
-} derive(@debug.Debug)
-pub fn Border::new(Double, vradius? : Double, hradius? : Double, style? : Style, dasharray? : Array[Int]) -> Self
+  dasharray : Array[Int32]
+}
+pub fn Border::new(Double, vradius? : Double, hradius? : Double, style? : Style, dasharray? : Array[Int32]) -> Self
 pub fn Border::to_repr(Self) -> @debug.Repr
 
 pub struct PdfAnnot {
@@ -42,6 +43,7 @@ pub fn PdfAnnot::annotations_of_page(Self, @pdfpage.Page) -> Array[Annotation] r
 pub fn PdfAnnot::new(@pdf.Pdf) -> Self
 pub fn PdfAnnot::transform_annotations(Self, @pdftransform.TransformMatrix, @pdf.PdfObject) -> Unit raise
 
+#derive(@debug.Debug)
 pub(all) enum Style {
   NoStyle
   Solid
@@ -49,7 +51,7 @@ pub(all) enum Style {
   Beveled
   Inset
   UnderlineStyle
-} derive(@debug.Debug)
+}
 pub fn Style::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Subtype {

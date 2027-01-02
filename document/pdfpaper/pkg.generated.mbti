@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfpaper"
 
 import {
@@ -37,11 +37,12 @@ pub let usletter : Paper
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct Paper {
   unit : @pdfunits.LengthUnit
   width : Double
   height : Double
-} derive(@debug.Debug)
+}
 pub fn Paper::height(Self) -> Double
 pub fn Paper::landscape(Self) -> Self
 pub fn Paper::new(unit~ : @pdfunits.LengthUnit, width~ : Double, height~ : Double) -> Self

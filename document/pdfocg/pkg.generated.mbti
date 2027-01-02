@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfocg"
 
 import {
@@ -11,64 +11,72 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) struct Ocg {
   ocg_name : String
   ocg_intent : Array[String]
   ocg_usage : OcgUsage?
-} derive(@debug.Debug)
+}
 pub fn Ocg::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum OcgAppDict {
   AppDict
-} derive(@debug.Debug)
+}
 pub fn OcgAppDict::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct OcgConfig {
   ocgconfig_name : String?
   ocgconfig_creator : String?
   ocgconfig_basestate : OcgState
-  ocgconfig_on : Array[Int]?
-  ocgconfig_off : Array[Int]?
+  ocgconfig_on : Array[Int32]?
+  ocgconfig_off : Array[Int32]?
   ocgconfig_intent : Array[String]
   ocgconfig_usage_application_dictionaries : Array[OcgAppDict]?
   ocgconfig_order : OcgOrderTree?
   ocgconfig_listmode : OcgListMode
-  ocgconfig_rbgroups : Array[Array[Int]]
-  ocgconfig_locked : Array[Int]
-} derive(@debug.Debug)
+  ocgconfig_rbgroups : Array[Array[Int32]]
+  ocgconfig_locked : Array[Int32]
+}
 pub fn OcgConfig::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum OcgListMode {
   AllPages
   VisiblePages
-} derive(@debug.Debug)
+}
 pub fn OcgListMode::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum OcgOrderTree {
   Leaf
-  Branch(Int, OcgOrderTree, OcgOrderTree)
-} derive(@debug.Debug)
+  Branch(Int32, OcgOrderTree, OcgOrderTree)
+}
 pub fn OcgOrderTree::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct OcgProperties {
-  ocgs : Array[(Int, Ocg)]
+  ocgs : Array[(Int32, Ocg)]
   ocg_default_config : OcgConfig
   ocg_configs : Array[OcgConfig]
-} derive(@debug.Debug)
+}
 pub fn OcgProperties::read(@pdf.Pdf) -> Self? raise
 pub fn OcgProperties::to_repr(Self) -> @debug.Repr
 pub fn OcgProperties::write(Self, @pdf.Pdf) -> Unit
 
+#derive(@debug.Debug)
 pub(all) enum OcgState {
   On
   Off
   Unchanged
-} derive(@debug.Debug)
+}
 pub fn OcgState::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum OcgUsage {
   Placeholder
-} derive(@debug.Debug)
+}
 pub fn OcgUsage::to_repr(Self) -> @debug.Repr
 
 pub struct PdfOcg {

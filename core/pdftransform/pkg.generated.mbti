@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/core/pdftransform"
 
 import {
@@ -13,9 +13,10 @@ pub suberror NonInvertable {
 }
 
 // Types and methods
+#derive(@debug.Debug)
 pub struct Transform {
   ops : Array[TransformOp]
-} derive(@debug.Debug)
+}
 pub fn Transform::Transform(Array[TransformOp]) -> Self
 pub fn Transform::append(Self, Self) -> Self
 pub fn Transform::apply(Self, (Double, Double)) -> (Double, Double)
@@ -26,6 +27,7 @@ pub fn Transform::to_matrix(Self) -> TransformMatrix
 pub fn Transform::to_repr(Self) -> @debug.Repr
 pub fn Transform::to_string(Self) -> String
 
+#derive(@debug.Debug)
 pub struct TransformMatrix {
   a : Double
   b : Double
@@ -33,7 +35,7 @@ pub struct TransformMatrix {
   d : Double
   e : Double
   f : Double
-} derive(@debug.Debug)
+}
 pub fn TransformMatrix::TransformMatrix(a~ : Double, b~ : Double, c~ : Double, d~ : Double, e~ : Double, f~ : Double) -> Self
 pub fn TransformMatrix::apply(Self, (Double, Double)) -> (Double, Double)
 pub fn TransformMatrix::compose(Self, Self) -> Self
@@ -49,13 +51,14 @@ pub fn TransformMatrix::to_repr(Self) -> @debug.Repr
 pub fn TransformMatrix::to_string(Self) -> String
 pub fn TransformMatrix::translate(Double, Double) -> Self
 
+#derive(@debug.Debug)
 pub(all) enum TransformOp {
   Scale((Double, Double), Double, Double)
   Rotate((Double, Double), Double)
   Translate(Double, Double)
   ShearX((Double, Double), Double)
   ShearY((Double, Double), Double)
-} derive(@debug.Debug)
+}
 pub fn TransformOp::to_matrix(Self) -> TransformMatrix
 pub fn TransformOp::to_repr(Self) -> @debug.Repr
 

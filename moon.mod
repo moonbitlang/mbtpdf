@@ -2,10 +2,6 @@ name = "bobzhang/mbtpdf"
 
 version = "0.2.0"
 
-import {
-  "moonbitlang/async@0.20.1",
-}
-
 readme = "README.mbt.md"
 
 repository = "https://github.com/moonbitlang/mbtpdf"

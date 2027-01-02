@@ -19,7 +19,7 @@ async fn write_pdf_bytes(pdf : @pdf.Pdf, path : String) -> Unit {
   }
   let bytes = output.extract_bytes(buffer)
   let fs_res : Result[Unit, Error] = try
-    @fs.write_file(
+    @fs.write_binary(
       path,
       Bytes::from_array(bytes),
       create_mode=CreateOrTruncate,

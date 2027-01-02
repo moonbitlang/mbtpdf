@@ -1,17 +1,17 @@
 ///|
 fn ascii85_pow85() -> Array[Int64] {
   [
-    Int64::from_int(85 * 85 * 85 * 85),
-    Int64::from_int(85 * 85 * 85),
-    Int64::from_int(85 * 85),
-    Int64::from_int(85),
-    Int64::from_int(1),
+    (85 * 85 * 85 * 85).to_int64(),
+    (85 * 85 * 85).to_int64(),
+    (85 * 85).to_int64(),
+    (85).to_int64(),
+    (1).to_int64(),
   ]
 }
 
 ///|
 fn ascii85_byte(value : Int64, shift : Int32) -> Byte {
-  let mask = Int64::from_int(0xff)
+  let mask = (0xff).to_int64()
   ((value >> shift) & mask).to_int().to_byte()
 }
 
@@ -30,11 +30,11 @@ fn encode_ascii85(stream : Array[Byte]) -> Array[Byte] {
     let b1 = if chunk_len > 1 { stream[index + 1].to_int() } else { 0 }
     let b2 = if chunk_len > 2 { stream[index + 2].to_int() } else { 0 }
     let b3 = if chunk_len > 3 { stream[index + 3].to_int() } else { 0 }
-    let value = (Int64::from_int(b0) << 24) |
-      (Int64::from_int(b1) << 16) |
-      (Int64::from_int(b2) << 8) |
-      Int64::from_int(b3)
-    if chunk_len == 4 && value == Int64::from_int(0) {
+    let value = (b0.to_int64() << 24) |
+      (b1.to_int64() << 16) |
+      (b2.to_int64() << 8) |
+      b3.to_int64()
+    if chunk_len == 4 && value == (0).to_int64() {
       output.push(b'z')
     } else {
       let digits = Array(capacity=5)
@@ -66,10 +66,10 @@ fn decode_ascii85(input : @pdfio.Input) -> Array[Byte] raise CodecError {
     if len < 2 {
       return
     }
-    let mut value = Int64::from_int(0)
+    let mut value = (0).to_int64()
     for i in 0..<5 {
       let digit = if i < len { group[i] } else { 84 }
-      value = value + Int64::from_int(digit) * pow85[i]
+      value = value + digit.to_int64() * pow85[i]
     }
     let bytes = [
       ascii85_byte(value, 24),

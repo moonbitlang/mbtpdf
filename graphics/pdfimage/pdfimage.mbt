@@ -2,20 +2,22 @@
 /// Image extraction and decoding helpers.
 
 ///|
+#derive(Debug)
 pub(all) enum PixelLayout {
   BPP1
   BPP8
   BPP24
   BPP48
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum Image {
   JPEG(Array[Byte], Array[Double]?)
   JPEG2000(Array[Byte], Array[Double]?)
   JBIG2(Array[Byte], Array[Double]?, Int32?)
   Raw(Int32, Int32, PixelLayout, Array[Byte])
-} derive(Debug)
+}
 
 ///|
 type PdfObject = @pdf.PdfObject
@@ -68,8 +70,8 @@ fn decode(fs : Array[Double], bpc : Int32, image : Array[Byte]) -> Unit raise {
     if max_val <= 0 {
       0
     } else {
-      let numerator = Double::from_int(x) * (dmax - dmin)
-      (dmin + numerator / Double::from_int(max_val)).to_int()
+      let numerator = x.to_double() * (dmax - dmin)
+      (dmin + numerator / max_val.to_double()).to_int()
     }
   }
   let pairs = Array(capacity=fs.length() / 2)
@@ -206,10 +208,10 @@ fn rgb_of_cmyk(
   y : Int32,
   k : Int32,
 ) -> (Int32, Int32, Int32) {
-  let c = Double::from_int(c)
-  let m = Double::from_int(m)
-  let y = Double::from_int(y)
-  let k = Double::from_int(k)
+  let c = c.to_double()
+  let m = m.to_double()
+  let y = y.to_double()
+  let k = k.to_double()
   let r = 255.0 - fmin(255.0, c / 255.0 * (255.0 - k) + k)
   let g = 255.0 - fmin(255.0, m / 255.0 * (255.0 - k) + k)
   let b = 255.0 - fmin(255.0, y / 255.0 * (255.0 - k) + k)
@@ -378,9 +380,9 @@ fn convert_lab_to_rgb(
     let l = @pdfio.bget(data, idx * 3) - 127
     let a = @pdfio.bget(data, idx * 3 + 1) - 127
     let b = @pdfio.bget(data, idx * 3 + 2) - 127
-    let l_in = Double::from_int(l) / 255.0
-    let a_in = Double::from_int(a) / 255.0
-    let b_in = Double::from_int(b) / 255.0
+    let l_in = l.to_double() / 255.0
+    let a_in = a.to_double() / 255.0
+    let b_in = b.to_double() / 255.0
     let (x, y, z) = xyz_of_lab(l_in, a_in, b_in, xw, yw, zw)
     let (r, g, b_out) = rgb_of_xyz(x, y, z)
     let r_out = toint(r * 255.0)
@@ -543,7 +545,7 @@ fn read_separation_cmyk_as_rgb24(
   for p in 0..<(width * height) {
     let v = @pdfio.bget(data, p)
     try {
-      match fnn.eval([Double::from_int(v) / 255.0]) {
+      match fnn.eval([v.to_double() / 255.0]) {
         [c, y, m, k] => {
           let c = toint(c * 255.0)
           let m = toint(m * 255.0)

@@ -2145,7 +2145,7 @@ async test "e2e page ops roundtrip" {
 ///|
 async test "ensure_dir tolerates concurrent creation" {
   let root = @fs.tmpdir(prefix="mbtpdf-mkdir-")
-  defer @fs.rmdir(root, recursive=true)
+  defer @fs.remove(root, recursive=true)
   let path = root + "/nested/output"
   @async.with_task_group(group => {
     for _ in 0..<32 {
@@ -2159,9 +2159,9 @@ async test "ensure_dir tolerates concurrent creation" {
 ///|
 async test "ensure_dir rejects an existing file" {
   let root = @fs.tmpdir(prefix="mbtpdf-mkdir-file-")
-  defer @fs.rmdir(root, recursive=true)
+  defer @fs.remove(root, recursive=true)
   let path = root + "/file"
-  @fs.write_file(path, "not a directory", create_mode=CreateNew)
+  @fs.write_text(path, "not a directory", create_mode=CreateNew)
   let rejected = try {
     ensure_dir(path)
     false

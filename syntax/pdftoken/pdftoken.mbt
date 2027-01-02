@@ -4,6 +4,7 @@
 /// This package intentionally contains only the token definitions (no lexer).
 /// Different syntaxes can tokenize into this enum when it makes sense to share
 /// downstream parsing/printing logic.
+#derive(Debug)
 pub(all) enum Token {
   LexNull
   LexBool(Bool)
@@ -23,7 +24,7 @@ pub(all) enum Token {
   LexComment(String)
   StopLexing
   LexNone
-} derive(Debug)
+}
 
 // Explicit method promotion for derived/implemented traits.
 // (Previously implicit; see warning [0079] implicit_impl_as_method.)

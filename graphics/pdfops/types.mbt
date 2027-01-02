@@ -1,6 +1,7 @@
 ///|
 /// Parsing PDF graphics content stream operators.
 ///
+#derive(Debug)
 pub(all) enum Op {
   Opw(Double)
   OpJ(Int32)
@@ -77,7 +78,7 @@ pub(all) enum Op {
   OpEX
   OpUnknown(String)
   OpComment(String)
-} derive(Debug)
+}
 
 ///|
 type PdfObject = @pdf.PdfObject

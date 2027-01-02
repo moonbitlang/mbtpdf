@@ -47,7 +47,7 @@ pub async fn run(args : Array[String], quiet~ : Bool = false) -> Unit {
     let (output, buffer) = @pdfio.Output::of_bytes(1024)
     @pdfwrite.PdfWrite::new().pdf_to_output(None, true, pdf, output)
     let out_bytes = output.extract_bytes(buffer)
-    @fs.write_file(
+    @fs.write_binary(
       out_name,
       Bytes::from_array(out_bytes),
       create_mode=CreateOrTruncate,

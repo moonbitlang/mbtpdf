@@ -21,11 +21,12 @@ pub(all) enum SimpleFontType {
 pub type FontMetrics = Array[Double]
 
 ///|
+#derive(Debug)
 pub(all) enum FontFile {
   FontFile(Int32)
   FontFile2(Int32)
   FontFile3(Int32)
-} derive(Debug)
+}
 
 ///|
 pub(all) struct FontDescriptor {
@@ -72,6 +73,7 @@ pub(all) struct SimpleFont {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum StandardFont {
   TimesRoman
   TimesBold
@@ -87,7 +89,7 @@ pub(all) enum StandardFont {
   CourierBoldOblique
   Symbol
   ZapfDingbats
-} derive(Eq, Debug)
+}
 
 ///|
 pub fn StandardFont::to_string(self : StandardFont) -> String {
@@ -110,11 +112,12 @@ pub fn StandardFont::to_string(self : StandardFont) -> String {
 }
 
 ///|
+#derive(Debug)
 pub(all) struct CIDSystemInfo {
   registry : String
   ordering : String
   supplement : Int32
-} derive(Debug)
+}
 
 ///|
 pub(all) struct CompositeCIDFont {
@@ -126,10 +129,11 @@ pub(all) struct CompositeCIDFont {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum CMapEncoding {
   Predefined(String)
   CMap(Int32)
-} derive(Debug)
+}
 
 ///|
 pub(all) enum Font {

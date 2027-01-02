@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf"
 
 import {
@@ -11,7 +11,7 @@ import {
 }
 
 // Values
-pub async fn read_file(String, revision? : Int, user_password? : String, owner_password? : String) -> @pdf.Pdf
+pub async fn read_file(String, revision? : Int32, user_password? : String, owner_password? : String) -> @pdf.Pdf
 
 pub async fn write_file(@pdf.Pdf, String) -> Unit
 

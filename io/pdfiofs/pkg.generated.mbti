@@ -1,9 +1,9 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/io/pdfiofs"
 
 import {
   "bobzhang/mbtpdf/core/pdfio",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 }
 
 // Values

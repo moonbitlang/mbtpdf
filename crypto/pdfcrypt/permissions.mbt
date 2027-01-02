@@ -1,5 +1,6 @@
 ///|
 /// Permissions for PDF encryption.
+#derive(Eq, Debug)
 pub(all) enum Permission {
   NoEdit
   NoPrint
@@ -9,7 +10,7 @@ pub(all) enum Permission {
   NoExtract
   NoAssemble
   NoHqPrint
-} derive(Eq, Debug)
+}
 
 ///|
 fn contains_perm(perms : Array[Permission], perm : Permission) -> Bool {

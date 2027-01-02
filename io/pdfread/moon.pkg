@@ -15,5 +15,5 @@ import {
 
 import {
   "bobzhang/mbtpdf/io/pdfiofs",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "wbtest"

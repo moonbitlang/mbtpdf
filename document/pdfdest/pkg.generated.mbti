@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfdest"
 
 import {
@@ -30,10 +30,11 @@ pub fn Destination::read(@pdf.Pdf, @pdf.PdfObject, shallow? : Bool) -> Self rais
 pub fn Destination::to_pdf_object(Self) -> @pdf.PdfObject
 pub fn Destination::transform(Self, @pdf.Pdf, @pdftransform.TransformMatrix) -> Self raise
 
+#derive(@debug.Debug)
 pub(all) enum TargetPage {
-  PageObject(Int)
-  OtherDocPageNumber(Int)
-} derive(@debug.Debug)
+  PageObject(Int32)
+  OtherDocPageNumber(Int32)
+}
 pub fn TargetPage::to_repr(Self) -> @debug.Repr
 
 // Type aliases

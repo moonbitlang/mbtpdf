@@ -1,11 +1,12 @@
 ///|
 /// Stream descriptor when bytes are not yet materialized.
+#derive(Debug(ignore=@pdfio.Input))
 pub(all) struct ToGet {
   input : @pdfio.Input
   position : Int32
   length : Int32
   crypt : ToGetCrypt
-} derive(Debug(ignore=@pdfio.Input))
+}
 
 ///|
 pub fn ToGet::new(
@@ -24,10 +25,11 @@ pub fn ToGet::length(self : ToGet) -> Int32 {
 
 ///|
 /// Stream payload, either in memory or deferred.
+#derive(Debug)
 pub(all) enum Stream {
   Got(Array[Byte])
   ToGet(ToGet)
-} derive(Debug)
+}
 
 ///|
 /// Get a stream from disk if it hasn't already been got.

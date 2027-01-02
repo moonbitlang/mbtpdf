@@ -2,5 +2,5 @@ import {
   "bobzhang/mbtpdf/core/pdf",
   "bobzhang/mbtpdf/io/pdfiofs",
   "bobzhang/mbtpdf/io/pdfwrite",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async/fs",
 }

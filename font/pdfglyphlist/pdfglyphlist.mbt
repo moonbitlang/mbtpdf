@@ -3647,7 +3647,7 @@ fn parse_glyphlist_line(line : String) -> (String, Array[Int32])? {
         if token.length() == 0 {
           continue
         }
-        let value : Int32 = @string.parse_int(token, base=16) catch {
+        let value : Int32 = @string.parse_int(token, radix=16) catch {
           _ => continue
         }
         codes.push(value)

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/graphics/pdffun"
 
 import {
@@ -14,12 +14,13 @@ pub(all) suberror BadFunctionEvaluation {
 }
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) enum Calculator {
   If(Array[Calculator])
   IfElse(Array[Calculator], Array[Calculator])
   Bool(Bool)
   Float(Double)
-  Int(Int)
+  Int(Int32)
   Abs
   Add
   Atan
@@ -58,51 +59,56 @@ pub(all) enum Calculator {
   Dup
   Index
   Roll
-} derive(@debug.Debug)
+}
 pub fn Calculator::to_repr(Self) -> @debug.Repr
 pub fn Calculator::to_string(Array[Self]) -> String
 
+#derive(@debug.Debug)
 pub(all) struct Interpolation {
   c0 : Array[Double]
   c1 : Array[Double]
   n : Double
-} derive(@debug.Debug)
+}
 pub fn Interpolation::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct PdfFunction {
   func : PdfFunctionKind
   domain : Array[Double]
   range : Array[Double]?
-} derive(@debug.Debug)
+}
 pub fn PdfFunction::eval(Self, Array[Double]) -> Array[Double] raise BadFunctionEvaluation
 pub fn PdfFunction::parse(@pdf.Pdf, @pdf.PdfObject) -> Self raise
 pub fn PdfFunction::print(Self) -> Unit
 pub fn PdfFunction::to_pdf_object(Self, @pdf.Pdf) -> @pdf.PdfObject
 pub fn PdfFunction::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum PdfFunctionKind {
   Interpolation(Interpolation)
   Stitching(Stitching)
   Sampled(Sampled)
   Calculator(Array[Calculator])
-} derive(@debug.Debug)
+}
 pub fn PdfFunctionKind::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct Sampled {
-  size : Array[Int]
-  order : Int
+  size : Array[Int32]
+  order : Int32
   encode : Array[Double]
   decode : Array[Double]
-  bps : Int
-  samples : Array[Int]
-} derive(@debug.Debug)
+  bps : Int32
+  samples : Array[Int32]
+}
 pub fn Sampled::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct Stitching {
   functions : Array[PdfFunction]
   bounds : Array[Double]
   stitch_encode : Array[Double]
-} derive(@debug.Debug)
+}
 pub fn Stitching::to_repr(Self) -> @debug.Repr
 
 // Type aliases

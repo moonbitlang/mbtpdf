@@ -1,8 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/cmd/pdfmaze"
 
 // Values
-pub async fn run(out_file? : String, seed? : UInt, quiet? : Bool) -> Unit
+pub async fn run(out_file? : String, seed? : UInt32, quiet? : Bool) -> Unit
 
 // Errors
 

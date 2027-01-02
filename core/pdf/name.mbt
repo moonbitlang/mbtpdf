@@ -9,7 +9,8 @@
 /// - parsing/serialization is byte-faithful,
 /// - we avoid accidentally applying Unicode/text semantics,
 /// - comparisons can be made lexicographically by byte.
-pub(all) struct PdfName(Bytes) derive(Eq, Hash, Debug)
+#derive(Eq, Hash, Debug)
+pub(all) struct PdfName(Bytes)
 
 ///|
 fn ensure_leading_slash(bytes : Bytes) -> Bytes {
@@ -120,7 +121,7 @@ pub impl Show for PdfName with fn output(self : PdfName, logger : &Logger) -> Un
 // (Previously implicit; see warning [0079] implicit_impl_as_method.)
 
 ///|
-pub extend PdfName with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend PdfName with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend PdfName with Debug::{to_repr}

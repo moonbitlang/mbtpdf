@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/graphics/pdfops"
 
 import {
@@ -15,14 +15,15 @@ pub let end_artifact : Op
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) enum Op {
   Opw(Double)
-  OpJ(Int)
-  Opj(Int)
+  OpJ(Int32)
+  Opj(Int32)
   OpM(Double)
   Opd(Array[Double], Double)
   Opri(String)
-  Opi(Int)
+  Opi(Int32)
   Opgs(String)
   Opq
   OpQ
@@ -53,7 +54,7 @@ pub(all) enum Op {
   OpTz(Double)
   OpTL(Double)
   OpTf(String, Double)
-  OpTr(Int)
+  OpTr(Int32)
   OpTs(Double)
   OpTd(Double, Double)
   OpTD(Double, Double)
@@ -91,8 +92,8 @@ pub(all) enum Op {
   OpEX
   OpUnknown(String)
   OpComment(String)
-} derive(@debug.Debug)
-pub fn Op::components(@pdf.Pdf, @pdf.PdfObject, @pdf.PdfObject) -> Int raise
+}
+pub fn Op::components(@pdf.Pdf, @pdf.PdfObject, @pdf.PdfObject) -> Int32 raise
 pub fn Op::concat_bytess(Array[Array[Byte]]) -> Array[Byte]
 pub fn Op::parse_operators(@pdf.Pdf, @pdf.PdfObject, Array[@pdf.PdfObject]) -> Array[Self] raise
 pub fn Op::parse_single_stream(@pdf.Pdf, @pdf.PdfObject, Array[Byte]) -> Array[Self] raise

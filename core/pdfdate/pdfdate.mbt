@@ -1,5 +1,6 @@
 ///|
 /// PDF date representation.
+#derive(Debug)
 pub struct Date {
   year : Int32
   month : Int32
@@ -9,7 +10,7 @@ pub struct Date {
   second : Int32
   hour_offset : Int32
   minute_offset : Int32
-} derive(Debug)
+}
 
 ///|
 /// Raised when parsing a PDF date fails.

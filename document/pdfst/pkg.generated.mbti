@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/document/pdfst"
 
 import {
@@ -13,9 +13,9 @@ import {
 pub struct PdfStructTree {
   pdf : @pdf.Pdf
 }
-pub fn PdfStructTree::merge_structure_trees(Self, Array[@pdf.Pdf], add_toplevel_document? : Bool) -> Int? raise
+pub fn PdfStructTree::merge_structure_trees(Self, Array[@pdf.Pdf], add_toplevel_document? : Bool) -> Int32? raise
 pub fn PdfStructTree::new(@pdf.Pdf) -> Self
-pub fn PdfStructTree::trim_structure_tree(Self, Array[Int]) -> Unit raise
+pub fn PdfStructTree::trim_structure_tree(Self, Array[Int32]) -> Unit raise
 
 pub struct PdfStructTrees {
   pdfs : Array[@pdf.Pdf]

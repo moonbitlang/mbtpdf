@@ -3,6 +3,7 @@ type PdfObject = @pdf.PdfObject
 
 ///|
 /// Styles for page labels.
+#derive(Debug)
 pub(all) enum LabelStyle {
   DecimalArabic
   UppercaseRoman
@@ -10,16 +11,17 @@ pub(all) enum LabelStyle {
   UppercaseLetters
   LowercaseLetters
   NoLabelPrefixOnly
-} derive(Debug)
+}
 
 ///|
 /// Page label definition.
+#derive(Debug)
 pub(all) struct PageLabel {
   labelstyle : LabelStyle
   labelprefix : String?
   startpage : Int32
   startvalue : Int32
-} derive(Debug)
+}
 
 ///|
 pub struct PdfPageLabels {

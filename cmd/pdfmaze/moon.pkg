@@ -8,13 +8,13 @@ import {
   "bobzhang/mbtpdf/document/pdfpaper",
   "bobzhang/mbtpdf/graphics/pdfops",
   "bobzhang/mbtpdf/io/pdfwritefs",
-  "moonbitlang/async",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
 }
 
 import {
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
 } for "wbtest"
 
 pkgtype(kind: "executable")

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/syntax/pdftoken"
 
 import {
@@ -11,10 +11,11 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) enum Token {
   LexNull
   LexBool(Bool)
-  LexInt(Int)
+  LexInt(Int32)
   LexReal(Double)
   LexString(String)
   LexName(String)
@@ -30,7 +31,7 @@ pub(all) enum Token {
   LexComment(String)
   StopLexing
   LexNone
-} derive(@debug.Debug)
+}
 pub fn Token::to_repr(Self) -> @debug.Repr
 
 // Type aliases

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/mbtpdf/font/pdffont"
 
 import {
@@ -12,25 +12,27 @@ import {
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
 pub(all) struct CIDSystemInfo {
   registry : String
   ordering : String
-  supplement : Int
-} derive(@debug.Debug)
+  supplement : Int32
+}
 pub fn CIDSystemInfo::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum CMapEncoding {
   Predefined(String)
-  CMap(Int)
-} derive(@debug.Debug)
+  CMap(Int32)
+}
 pub fn CMapEncoding::to_repr(Self) -> @debug.Repr
 
 pub(all) struct CompositeCIDFont {
   cid_system_info : CIDSystemInfo
   cid_basefont : String
   cid_fontdescriptor : FontDescriptor
-  cid_widths : Array[(Int, Double)]
-  cid_default_width : Int
+  cid_widths : Array[(Int32, Double)]
+  cid_default_width : Int32
 }
 
 pub(all) enum Encoding {
@@ -39,11 +41,11 @@ pub(all) enum Encoding {
   MacRomanEncoding
   WinAnsiEncoding
   MacExpertEncoding
-  CustomEncoding(Encoding, Array[(String, Int)])
+  CustomEncoding(Encoding, Array[(String, Int32)])
   FillUndefinedWithStandard(Encoding)
 }
-pub fn Encoding::reverse_table(Self) -> Map[String, Int]
-pub fn Encoding::table(Self) -> Map[Int, String]
+pub fn Encoding::reverse_table(Self) -> Map[String, Int32]
+pub fn Encoding::table(Self) -> Map[Int32, String]
 pub fn Encoding::to_string(Self) -> String
 
 pub(all) enum Font {
@@ -58,7 +60,7 @@ pub(all) struct FontDescriptor {
   descent : Double
   avgwidth : Double
   maxwidth : Double
-  flags : Int
+  flags : Int32
   fontbbox : (Double, Double, Double, Double)
   italicangle : Double
   capheight : Double
@@ -66,23 +68,24 @@ pub(all) struct FontDescriptor {
   stemv : Double
   fontfile : FontFile?
   charset : Array[String]?
-  tounicode : Map[Int, String]?
+  tounicode : Map[Int32, String]?
   tounicode_bytes : Map[String, String]?
 }
 
+#derive(@debug.Debug)
 pub(all) enum FontFile {
-  FontFile(Int)
-  FontFile2(Int)
-  FontFile3(Int)
-} derive(@debug.Debug)
+  FontFile(Int32)
+  FontFile2(Int32)
+  FontFile3(Int32)
+}
 pub fn FontFile::to_repr(Self) -> @debug.Repr
 
 pub(all) struct SimpleFont {
   fonttype : SimpleFontType
   basefont : String
-  firstchar : Int
-  lastchar : Int
-  widths : Array[Int]
+  firstchar : Int32
+  lastchar : Int32
+  widths : Array[Int32]
   fontdescriptor : FontDescriptor?
   fontmetrics : Array[Double]?
   encoding : Encoding
@@ -97,6 +100,7 @@ pub(all) enum SimpleFontType {
 }
 pub fn SimpleFontType::to_string(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum StandardFont {
   TimesRoman
   TimesBold
@@ -112,7 +116,7 @@ pub(all) enum StandardFont {
   CourierBoldOblique
   Symbol
   ZapfDingbats
-} derive(Eq, @debug.Debug)
+}
 pub fn StandardFont::equal(Self, Self) -> Bool
 pub fn StandardFont::not_equal(Self, Self) -> Bool
 pub fn StandardFont::to_repr(Self) -> @debug.Repr
@@ -126,7 +130,7 @@ pub(all) struct Type3Glyphs {
 }
 
 // Type aliases
-pub type Differences = Array[(String, Int)]
+pub type Differences = Array[(String, Int32)]
 
 pub type FontMetrics = Array[Double]
 

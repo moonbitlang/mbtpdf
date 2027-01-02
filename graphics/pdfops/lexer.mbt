@@ -49,7 +49,7 @@ fn nocontent(input : @pdfio.Input) -> Unit raise {
 fn lex_number(input : @pdfio.Input) -> Lexeme raise {
   match (@pdfsyntax.lex_number(input) : Token) {
     LexReal(value) => Obj(LexReal(value))
-    LexInt(value) => Obj(LexReal(Double::from_int(value)))
+    LexInt(value) => Obj(LexReal(value.to_double()))
     _ => {
       nocontent(input)
       Obj(LexReal(0.0))
